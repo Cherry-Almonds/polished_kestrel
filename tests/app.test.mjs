@@ -22,7 +22,7 @@ test("pool bookmark hidden search state",()=>{
 });
 test("ui swipe dialogue search settings no guideline popup",()=>{
  const html=read("index.html"),main=read("js/main.js"),css=read("styles.css"),manifest=read("manifest.webmanifest");
- assert.match(html,/v0\.1\.4/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
+ assert.match(html,/v0\.1\.5/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
  assert.match(main,/data-filter/); assert.match(main,/renderSearch/); assert.match(main,/renderSettings/);
  assert.doesNotMatch(main,/purpose|Guideline popup|daily/i);
  assert.match(css,/safe-area-inset-bottom/); assert.match(css,/orientation:landscape/);
@@ -62,4 +62,13 @@ test("v0.1.4 copy text, evil clarity",()=>{
  assert.match(css,/user-select:text/); assert.match(main,/getSelection/);
  assert.doesNotMatch(content,/Evil is real because God is holy/);
  assert.match(content,/Suffering is real, and it does not mean God is absent/);
+});
+
+test("v0.1.5 plain why sin",()=>{
+ const main=read("js/main.js"),content=read("js/content.js"),ko=read("js/content-ko.js");
+ assert.match(main,/Why this answer works/); assert.match(main,/whyCenter/); assert.match(main,/dialogueStep<8/);
+ assert.match(content,/perfect motivation, intention, words, action, and results, all the time/);
+ assert.match(content,/not doing what God requires/);
+ assert.match(ko,/완전한 동기, 의도, 말, 행동, 결과/);
+ assert.doesNotMatch(content,/Evil is real because God is holy|cannot ground true|flattening either/);
 });

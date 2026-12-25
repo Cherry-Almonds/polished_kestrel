@@ -15,10 +15,12 @@ Answer hard questions from Scripture, with a clear mind and a gentle heart.
 Run: `npm run serve`, open http://localhost:8000
 Check: `npm run check`
 
-v0.1.4: desktop click/drag card, Ocean/Forest/Sunset/Royal themes, dark dialogue contrast fixed.
+v0.1.5: desktop click/drag card, Ocean/Forest/Sunset/Royal themes, dark dialogue contrast fixed.
 
-v0.1.4: centered Scripture card, dialogue wraps to next, filter tabs wrap visible, audit fixes.
+v0.1.5: centered Scripture card, dialogue wraps to next, filter tabs wrap visible, audit fixes.
 
-v0.1.4: Questions/Index names, auto-fit answer cards, fuzzy synonym Index search EN/KO top results.
+v0.1.5: Questions/Index names, auto-fit answer cards, fuzzy synonym Index search EN/KO top results.
 
-v0.1.4: copy/select text without losing swipe/click, evil answer clarified.
+v0.1.5: copy/select text without losing swipe/click, evil answer clarified.
+
+v0.1.5: plain Questions/Dialogue overhaul, Why this answer works in both, sin perfection definition.

@@ -110,3 +110,9 @@ html[data-read-theme=ocean] .filters button.active,html[data-read-theme=forest] 
 /* v0.1.4 copy text while keeping swipe/click */
 #swipeArea{user-select:text;-webkit-user-select:text}
 .card,.pinned,.bubble{user-select:text;-webkit-user-select:text}
+
+
+/* v0.1.5 why card */
+.chatRow.whyCenter{justify-content:center}.chatRow.whyCenter .bubble{background:#fef3c7;color:#451a03;border:2px solid #f59e0b;text-align:left;max-width:92%}
+html[data-read-theme="dark"] .chatRow.whyCenter .bubble{background:#451a03;color:#fef3c7}
+html[data-read-theme="contrast"] .chatRow.whyCenter .bubble{background:#fff;color:#000;border-color:#000}
