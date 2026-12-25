@@ -1,0 +1,30 @@
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
+import { QUESTIONS,THEMES,pool,localize,dialogueFor,searchQuestions,sanitizeState } from "../js/engine.js";
+import { DIALOGUES,DIALOGUES_KO } from "../js/dialogues.js";
+const read=p=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8");
+test("36 questions, themes, swipe cards data",()=>{
+ assert.equal(QUESTIONS.length,36); assert.equal(THEMES.length,6);
+ for(const q of QUESTIONS){assert.ok(q.question&&q.sayIt&&q.context.length===3&&q.followupCritique&&q.followupAnswer&&q.verses.length===2,q.id);
+  const ko=localize(q,"ko"); assert.ok(ko.question&&ko.sayIt&&ko.context.length===3&&ko.verses.every(v=>/[가-힣]/.test(v.phrase)),q.id);}
+});
+test("dialogue all questions 7 bubbles EN KO",()=>{
+ assert.equal(DIALOGUES.length,36); assert.equal(Object.keys(DIALOGUES_KO).length,36);
+ for(const q of QUESTIONS){const d=dialogueFor(q.id),ko=dialogueFor(q.id,"ko");
+  assert.equal(d.messages.length,6,q.id); assert.ok(d.scripture.ref&&d.scripture.phrase);
+  assert.equal(ko.messages.length,6,q.id); assert.ok(/[가-힣]/.test(ko.title+ko.messages.join("")+ko.phrase),q.id);}
+});
+test("pool bookmark hidden search state",()=>{
+ assert.equal(pool("All").length,36); assert.equal(pool("Bookmark",{evil:true}).length,1);
+ assert.equal(pool("All",{},{evil:true}).length,35);
+ assert.ok(searchQuestions("evidence").some(q=>q.id==="evidence"));
+ assert.ok(searchQuestions("증거","ko").some(q=>q.id==="evidence"));
+ assert.equal(sanitizeState({lang:"ko",questionId:"bad"}).lang,"ko");
+});
+test("ui swipe dialogue search settings no guideline popup",()=>{
+ const html=read("index.html"),main=read("js/main.js"),css=read("styles.css"),manifest=read("manifest.webmanifest");
+ assert.match(html,/v0\.1\.0/); assert.match(main,/touchend/); assert.match(main,/Go to Dialogue|goDialogue/);
+ assert.match(main,/data-filter/); assert.match(main,/renderSearch/); assert.match(main,/renderSettings/);
+ assert.doesNotMatch(main,/purpose|Guideline popup|daily/i);
+ assert.match(css,/safe-area-inset-bottom/); assert.match(css,/orientation:landscape/);
+ assert.match(manifest,/"orientation": "any"/);
+});
