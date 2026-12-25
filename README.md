@@ -1,4 +1,4 @@
-# polished_kestrel
+# Apologetic Dialogue
 
 Answer hard questions from Scripture, with a clear mind and a gentle heart.
 
@@ -15,18 +15,20 @@ Answer hard questions from Scripture, with a clear mind and a gentle heart.
 Run: `npm run serve`, open http://localhost:8000
 Check: `npm run check`
 
-v0.1.8: desktop click/drag card, Ocean/Forest/Sunset/Royal themes, dark dialogue contrast fixed.
+v0.1.9: desktop click/drag card, Ocean/Forest/Sunset/Royal themes, dark dialogue contrast fixed.
 
-v0.1.8: centered Scripture card, dialogue wraps to next, filter tabs wrap visible, audit fixes.
+v0.1.9: centered Scripture card, dialogue wraps to next, filter tabs wrap visible, audit fixes.
 
-v0.1.8: Questions/Index names, auto-fit answer cards, fuzzy synonym Index search EN/KO top results.
+v0.1.9: Questions/Index names, auto-fit answer cards, fuzzy synonym Index search EN/KO top results.
 
-v0.1.8: copy/select text without losing swipe/click, evil answer clarified.
+v0.1.9: copy/select text without losing swipe/click, evil answer clarified.
 
-v0.1.8: plain Questions/Dialogue overhaul, Why this answer works in both, sin perfection definition.
+v0.1.9: plain Questions/Dialogue overhaul, Why this answer works in both, sin perfection definition.
 
-v0.1.8: Dialogue Why rephrased simply, different ideas, not Questions verbatim.
+v0.1.9: Dialogue Why rephrased simply, different ideas, not Questions verbatim.
 
-v0.1.8: Dialogue Why adds a little wrap-up context, still simple and distinct.
+v0.1.9: Dialogue Why adds a little wrap-up context, still simple and distinct.
 
-v0.1.8: Dialogue Why synthesizes question and answer; Scripture color matches theme and stays readable.
+v0.1.9: Dialogue Why synthesizes question and answer; Scripture color matches theme and stays readable.
+
+v0.1.9: webapp display name Apologetic Dialogue; repo remains polished_kestrel.
