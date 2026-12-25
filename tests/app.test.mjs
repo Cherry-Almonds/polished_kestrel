@@ -22,7 +22,7 @@ test("pool bookmark hidden search state",()=>{
 });
 test("ui swipe dialogue search settings no guideline popup",()=>{
  const html=read("index.html"),main=read("js/main.js"),css=read("styles.css"),manifest=read("manifest.webmanifest");
- assert.match(html,/v0\.1\.9/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
+ assert.match(html,/v0\.2\.0/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
  assert.match(main,/data-filter/); assert.match(main,/renderSearch/); assert.match(main,/renderSettings/);
  assert.doesNotMatch(main,/purpose|Guideline popup|daily/i);
  assert.match(css,/safe-area-inset-bottom/); assert.match(css,/orientation:landscape/);
@@ -101,4 +101,12 @@ test("v0.1.9 display name",()=>{
  assert.match(read("index.html"),/<h1>Apologetic Dialogue<\/h1>/);
  assert.match(read("manifest.webmanifest"),/"name": "Apologetic Dialogue"/);
  assert.match(read("package.json"),/"name": "polished_kestrel"/);
+});
+
+test("v0.2.0 audit fix",()=>{
+ const main=read("js/main.js");
+ assert.match(main,/dialogueStarted/); assert.match(main,/startDialogue\(true\)/);
+ assert.match(main,/emptyBookmark/); assert.match(main,/lastFocus/);
+ assert.match(main,/INPUT\|TEXTAREA\|SELECT/);
+ assert.match(read("index.html"),/v0\.2\.0/);
 });
