@@ -29,7 +29,7 @@ export function sanitizeState(raw){
   const valid=new Set(QUESTIONS.map(q=>q.id)); const map=v=>Object.fromEntries(Object.entries(v&&typeof v==="object"?v:{}).filter(([k,val])=>valid.has(k)&&val));
   const read=raw?.read||{};
   return {lang:raw?.lang==="ko"?"ko":"en",bookmarks:map(raw?.bookmarks),hidden:map(raw?.hidden),
-    read:{size:["normal","large","extra-large"].includes(read.size)?read.size:"normal",theme:["warm","high-contrast","dark"].includes(read.theme)?read.theme:"warm",spacing:["compact","normal","relaxed"].includes(read.spacing)?read.spacing:"normal"},
+    read:{size:["normal","large","extra-large"].includes(read.size)?read.size:"normal",theme:["warm","ocean","forest","sunset","royal","high-contrast","dark"].includes(read.theme)?read.theme:"warm",spacing:["compact","normal","relaxed"].includes(read.spacing)?read.spacing:"normal"},
     dialogueAnimation:raw?.dialogueAnimation!==false,filter:["All","Bookmark",...THEMES].includes(raw?.filter)?raw.filter:"All",
     questionId:valid.has(raw?.questionId)?raw.questionId:QUESTIONS[0].id,card:Math.min(3,Math.max(0,raw?.card|0))};
 }

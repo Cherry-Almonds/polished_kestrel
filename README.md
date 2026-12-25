@@ -14,3 +14,5 @@ Answer hard questions from Scripture, with a clear mind and a gentle heart.
 
 Run: `npm run serve`, open http://localhost:8000
 Check: `npm run check`
+
+v0.1.1: desktop click/drag card, Ocean/Forest/Sunset/Royal themes, dark dialogue contrast fixed.

@@ -1,8 +1,8 @@
 import { QUESTIONS,THEMES,pool,localize,themeLabel,dialogueFor,searchQuestions,sanitizeState,escapeHtml as esc } from "./engine.js";
 const $=s=>document.querySelector(s);
 const STR={
- en:{tag:"Answer with Scripture, a clear mind, and a gentle heart.",swipe:"Swipe",dialogue:"Dialogue",search:"Search",all:"All",bookmark:"★",hide:"Hide",previous:"‹ Previous",next:"Next ›",say:"Say it like this",context:"Context",follow:"Answer follow-up",scripture:"Scripture",done:"All questions done",doneText:"You finished every card in this theme.",goDialogue:"Go to Dialogue",startOver:"Start over",empty:"No questions here.",unhideHint:"Unhide questions in Settings.",searchPh:"Search questions, arguments, verses…",opponent:"Opponent",apologist:"Apologist",replay:"Replay",nextDialogue:"Next dialogue",settings:"Settings",language:"Language",text:"Text size",theme:"Color",spacing:"Line spacing",animation:"Dialogue animation",on:"On",off:"Off",hidden:"Hidden questions",noHidden:"No questions are hidden.",unhide:"Unhide",resetHidden:"Reset hidden",resetBookmarks:"Reset bookmarks",confirm:"Tap again to confirm",normal:"Normal",large:"Large",extra:"Extra large",warm:"Warm Paper",contrast:"High Contrast",dark:"Dark",compact:"Compact",relaxed:"Relaxed",noResults:"No matches. Try fewer words."},
- ko:{tag:"성경으로, 분명한 마음과 온유한 마음으로 대답하십시오.",swipe:"넘기기",dialogue:"대화",search:"검색",all:"전체",bookmark:"★",hide:"숨기기",previous:"‹ 이전",next:"다음 ›",say:"이렇게 말하십시오",context:"맥락",follow:"후속 질문에 답하기",scripture:"성경",done:"모든 질문 완료",doneText:"이 주제의 모든 카드를 마쳤습니다.",goDialogue:"대화로 가기",startOver:"처음부터",empty:"여기에 질문이 없습니다.",unhideHint:"설정에서 질문을 다시 보이십시오.",searchPh:"질문, 논증, 성경 구절 검색…",opponent:"상대방",apologist:"변증자",replay:"다시 보기",nextDialogue:"다음 대화",settings:"설정",language:"언어",text:"글자 크기",theme:"색상",spacing:"줄 간격",animation:"대화 애니메이션",on:"켜기",off:"끄기",hidden:"숨긴 질문",noHidden:"숨긴 질문이 없습니다.",unhide:"다시 보이기",resetHidden:"숨긴 질문 초기화",resetBookmarks:"북마크 초기화",confirm:"확인하려면 다시 누르십시오",normal:"보통",large:"크게",extra:"아주 크게",warm:"따뜻한 종이",contrast:"고대비",dark:"어둡게",compact:"좁게",relaxed:"넓게",noResults:"결과가 없습니다. 단어를 줄여 보십시오."}
+ en:{tag:"Answer with Scripture, a clear mind, and a gentle heart.",swipe:"Swipe",dialogue:"Dialogue",search:"Search",all:"All",bookmark:"★",hide:"Hide",previous:"‹ Previous",next:"Next ›",say:"Say it like this",context:"Context",follow:"Answer follow-up",scripture:"Scripture",done:"All questions done",doneText:"You finished every card in this theme.",goDialogue:"Go to Dialogue",startOver:"Start over",empty:"No questions here.",unhideHint:"Unhide questions in Settings.",searchPh:"Search questions, arguments, verses…",opponent:"Opponent",apologist:"Apologist",replay:"Replay",nextDialogue:"Next dialogue",settings:"Settings",language:"Language",text:"Text size",theme:"Color",spacing:"Line spacing",animation:"Dialogue animation",on:"On",off:"Off",hidden:"Hidden questions",noHidden:"No questions are hidden.",unhide:"Unhide",resetHidden:"Reset hidden",resetBookmarks:"Reset bookmarks",confirm:"Tap again to confirm",normal:"Normal",large:"Large",extra:"Extra large",warm:"Warm Paper",ocean:"Ocean",forest:"Forest",sunset:"Sunset",royal:"Royal",contrast:"High Contrast",dark:"Dark",compact:"Compact",relaxed:"Relaxed",noResults:"No matches. Try fewer words."},
+ ko:{tag:"성경으로, 분명한 마음과 온유한 마음으로 대답하십시오.",swipe:"넘기기",dialogue:"대화",search:"검색",all:"전체",bookmark:"★",hide:"숨기기",previous:"‹ 이전",next:"다음 ›",say:"이렇게 말하십시오",context:"맥락",follow:"후속 질문에 답하기",scripture:"성경",done:"모든 질문 완료",doneText:"이 주제의 모든 카드를 마쳤습니다.",goDialogue:"대화로 가기",startOver:"처음부터",empty:"여기에 질문이 없습니다.",unhideHint:"설정에서 질문을 다시 보이십시오.",searchPh:"질문, 논증, 성경 구절 검색…",opponent:"상대방",apologist:"변증자",replay:"다시 보기",nextDialogue:"다음 대화",settings:"설정",language:"언어",text:"글자 크기",theme:"색상",spacing:"줄 간격",animation:"대화 애니메이션",on:"켜기",off:"끄기",hidden:"숨긴 질문",noHidden:"숨긴 질문이 없습니다.",unhide:"다시 보이기",resetHidden:"숨긴 질문 초기화",resetBookmarks:"북마크 초기화",confirm:"확인하려면 다시 누르십시오",normal:"보통",large:"크게",extra:"아주 크게",warm:"따뜻한 종이",ocean:"바다",forest:"숲",sunset:"노을",royal:"왕실",contrast:"고대비",dark:"어둡게",compact:"좁게",relaxed:"넓게",noResults:"결과가 없습니다. 단어를 줄여 보십시오."}
 };
 let state; try{state=sanitizeState(JSON.parse(localStorage.getItem("polished-kestrel-v1")||"{}"));}catch{state=sanitizeState({});}
 let tab="swipe", finished=false, dialogueStep=0, dialogueTimer=null, searchTerm="", confirmReset="";
@@ -73,9 +73,13 @@ function bind(){
  if($("#nextDialogue"))$("#nextDialogue").onclick=()=>{moveQuestion(1);if(!finished)startDialogue();else{tab="swipe";render();}};
  const input=$("#searchInput");if(input){input.oninput=()=>{searchTerm=input.value;const pos=input.selectionStart;render();const n=$("#searchInput");n.focus();n.setSelectionRange(pos,pos);};}
  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{state.questionId=b.dataset.open;state.filter="All";state.card=0;finished=false;tab="swipe";save();render();});
- const area=$("#swipeArea");let startX=null;
- if(area){area.addEventListener("touchstart",e=>startX=e.touches[0].clientX,{passive:true});
- area.addEventListener("touchend",e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;startX=null;if(Math.abs(dx)>45)moveCard(dx<0?1:-1);},{passive:true});}
+ const area=$("#swipeArea");let startX=null,dragged=false;
+ if(area){area.title="Click to continue";
+  area.addEventListener("pointerdown",e=>{startX=e.clientX;dragged=false;});
+  area.addEventListener("pointermove",e=>{if(startX!==null&&Math.abs(e.clientX-startX)>12)dragged=true;});
+  area.addEventListener("pointerup",e=>{if(startX===null)return;const dx=e.clientX-startX;startX=null;
+    if(Math.abs(dx)>45)moveCard(dx<0?1:-1);else if(!dragged)moveCard(1);});
+  area.addEventListener("pointercancel",()=>startX=null);}
 }
 function optionGroup(label,key,options){return `<div class="setting"><span>${label}</span><div>${options.map(([v,l])=>`<button data-setting="${key}" data-value="${v}" class="${(key==="lang"?state.lang:key==="animation"?String(state.dialogueAnimation):state.read[key])===v?"active":""}">${l}</button>`).join("")}</div></div>`;}
 function renderSettings(){
@@ -83,7 +87,7 @@ function renderSettings(){
  $("#overlay").innerHTML=`<div class="backdrop" id="backdrop"><section class="settings" role="dialog" aria-modal="true"><div class="settingsHead"><h2>${t().settings}</h2><button id="closeSettings">×</button></div><div class="settingsBody">
  ${optionGroup(t().language,"lang",[["en","English"],["ko","한국어"]])}
  ${optionGroup(t().text,"size",[["normal",t().normal],["large",t().large],["extra-large",t().extra]])}
- ${optionGroup(t().theme,"theme",[["warm",t().warm],["high-contrast",t().contrast],["dark",t().dark]])}
+ ${optionGroup(t().theme,"theme",[["warm",t().warm],["ocean",t().ocean],["forest",t().forest],["sunset",t().sunset],["royal",t().royal],["high-contrast",t().contrast],["dark",t().dark]])}
  ${optionGroup(t().spacing,"spacing",[["compact",t().compact],["normal",t().normal],["relaxed",t().relaxed]])}
  ${optionGroup(t().animation,"animation",[["true",t().on],["false",t().off]])}
  <h3>${t().hidden}</h3>${hidden.length?hidden.map(q=>`<div class="hiddenRow"><span>${esc(localize(q,state.lang).question)}</span><button data-unhide="${q.id}">${t().unhide}</button></div>`).join(""):`<p>${t().noHidden}</p>`}

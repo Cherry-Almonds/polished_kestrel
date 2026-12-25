@@ -22,9 +22,18 @@ test("pool bookmark hidden search state",()=>{
 });
 test("ui swipe dialogue search settings no guideline popup",()=>{
  const html=read("index.html"),main=read("js/main.js"),css=read("styles.css"),manifest=read("manifest.webmanifest");
- assert.match(html,/v0\.1\.0/); assert.match(main,/touchend/); assert.match(main,/Go to Dialogue|goDialogue/);
+ assert.match(html,/v0\.1\.1/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
  assert.match(main,/data-filter/); assert.match(main,/renderSearch/); assert.match(main,/renderSettings/);
  assert.doesNotMatch(main,/purpose|Guideline popup|daily/i);
  assert.match(css,/safe-area-inset-bottom/); assert.match(css,/orientation:landscape/);
  assert.match(manifest,/"orientation": "any"/);
+});
+
+test("v0.1.1 desktop click drag, color themes, dark dialogue contrast",()=>{
+ const main=read("js/main.js"),css=read("styles.css"),engine=read("js/engine.js");
+ assert.match(main,/pointerdown/); assert.match(main,/moveCard\(1\)/);
+ for(const theme of ["ocean","forest","sunset","royal"]){assert.match(css,new RegExp("data-read-theme="+theme));assert.match(engine,new RegExp(theme));}
+ assert.match(css,/data-read-theme=dark\] \.bubble\{background:#44403c;color:#fff7ed/);
+ assert.match(css,/data-read-theme=dark\] \.right \.bubble\{background:#065f46;color:#ecfdf5/);
+ assert.match(css,/data-read-theme=high-contrast\] \.bubble/);
 });
