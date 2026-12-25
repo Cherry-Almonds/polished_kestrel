@@ -22,7 +22,7 @@ test("pool bookmark hidden search state",()=>{
 });
 test("ui swipe dialogue search settings no guideline popup",()=>{
  const html=read("index.html"),main=read("js/main.js"),css=read("styles.css"),manifest=read("manifest.webmanifest");
- assert.match(html,/v0\.2\.0/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
+ assert.match(html,/v0\.2\.1/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
  assert.match(main,/data-filter/); assert.match(main,/renderSearch/); assert.match(main,/renderSettings/);
  assert.doesNotMatch(main,/purpose|Guideline popup|daily/i);
  assert.match(css,/safe-area-inset-bottom/); assert.match(css,/orientation:landscape/);
@@ -108,5 +108,12 @@ test("v0.2.0 audit fix",()=>{
  assert.match(main,/dialogueStarted/); assert.match(main,/startDialogue\(true\)/);
  assert.match(main,/emptyBookmark/); assert.match(main,/lastFocus/);
  assert.match(main,/INPUT\|TEXTAREA\|SELECT/);
- assert.match(read("index.html"),/v0\.2\.0/);
+ assert.match(read("index.html"),/v0\.2\.1/);
+});
+
+test("v0.2.1 update refresh",()=>{
+ const main=read("js/main.js"),sw=read("service-worker.js");
+ assert.match(main,/updateViaCache:"none"/); assert.match(main,/reg\.update/);
+ assert.match(main,/visibilitychange/); assert.match(main,/Update available|updateBar/);
+ assert.match(main,/controllerchange/); assert.match(sw,/SKIP_WAITING/);
 });

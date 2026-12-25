@@ -1,8 +1,8 @@
 import { QUESTIONS,THEMES,pool,localize,themeLabel,dialogueFor,searchQuestions,sanitizeState,escapeHtml as esc } from "./engine.js";
 const $=s=>document.querySelector(s);
 const STR={
- en:{tag:"Answer with Scripture, a clear mind, and a gentle heart.",swipe:"Questions",dialogue:"Dialogue",search:"Index",all:"All",bookmark:"★",hide:"Hide",previous:"‹ Previous",next:"Next ›",say:"Say it like this",context:"Why this answer works",follow:"Answer follow-up",scripture:"Scripture",done:"All questions done",doneText:"You finished every card in this theme.",goDialogue:"Go to Dialogue",startOver:"Start over",empty:"No questions here.",emptyBookmark:"No bookmarks yet. Tap ☆ on a question.",unhideHint:"Unhide questions in Settings.",searchPh:"Search Index: questions, arguments, verses…",opponent:"Opponent",apologist:"Apologist",replay:"Replay",nextDialogue:"Next dialogue",settings:"Settings",language:"Language",text:"Text size",theme:"Color",spacing:"Line spacing",animation:"Dialogue animation",on:"On",off:"Off",hidden:"Hidden questions",noHidden:"No questions are hidden.",unhide:"Unhide",resetHidden:"Reset hidden",resetBookmarks:"Reset bookmarks",confirm:"Tap again to confirm",normal:"Normal",large:"Large",extra:"Extra large",warm:"Warm Paper",ocean:"Ocean",forest:"Forest",sunset:"Sunset",royal:"Royal",contrast:"High Contrast",dark:"Dark",compact:"Compact",relaxed:"Relaxed",noResults:"No matches. Try fewer words."},
- ko:{tag:"성경으로, 분명한 마음과 온유한 마음으로 대답하십시오.",swipe:"질문",dialogue:"대화",search:"목차",all:"전체",bookmark:"★",hide:"숨기기",previous:"‹ 이전",next:"다음 ›",say:"이렇게 말하십시오",context:"왜 이 답이 맞습니까",follow:"후속 질문에 답하기",scripture:"성경",done:"모든 질문 완료",doneText:"이 주제의 모든 카드를 마쳤습니다.",goDialogue:"대화로 가기",startOver:"처음부터",empty:"여기에 질문이 없습니다.",emptyBookmark:"북마크가 아직 없습니다. 질문에서 ☆를 누르십시오.",unhideHint:"설정에서 질문을 다시 보이십시오.",searchPh:"목차 검색: 질문, 논증, 성경 구절…",opponent:"상대방",apologist:"변증자",replay:"다시 보기",nextDialogue:"다음 대화",settings:"설정",language:"언어",text:"글자 크기",theme:"색상",spacing:"줄 간격",animation:"대화 애니메이션",on:"켜기",off:"끄기",hidden:"숨긴 질문",noHidden:"숨긴 질문이 없습니다.",unhide:"다시 보이기",resetHidden:"숨긴 질문 초기화",resetBookmarks:"북마크 초기화",confirm:"확인하려면 다시 누르십시오",normal:"보통",large:"크게",extra:"아주 크게",warm:"따뜻한 종이",ocean:"바다",forest:"숲",sunset:"노을",royal:"왕실",contrast:"고대비",dark:"어둡게",compact:"좁게",relaxed:"넓게",noResults:"결과가 없습니다. 단어를 줄여 보십시오."}
+ en:{tag:"Answer with Scripture, a clear mind, and a gentle heart.",swipe:"Questions",dialogue:"Dialogue",search:"Index",all:"All",bookmark:"★",hide:"Hide",previous:"‹ Previous",next:"Next ›",say:"Say it like this",context:"Why this answer works",follow:"Answer follow-up",scripture:"Scripture",done:"All questions done",doneText:"You finished every card in this theme.",goDialogue:"Go to Dialogue",startOver:"Start over",empty:"No questions here.",emptyBookmark:"No bookmarks yet. Tap ☆ on a question.",unhideHint:"Unhide questions in Settings.",searchPh:"Search Index: questions, arguments, verses…",opponent:"Opponent",apologist:"Apologist",replay:"Replay",nextDialogue:"Next dialogue",settings:"Settings",language:"Language",text:"Text size",theme:"Color",spacing:"Line spacing",animation:"Dialogue animation",on:"On",off:"Off",hidden:"Hidden questions",noHidden:"No questions are hidden.",unhide:"Unhide",resetHidden:"Reset hidden",resetBookmarks:"Reset bookmarks",confirm:"Tap again to confirm",normal:"Normal",large:"Large",extra:"Extra large",warm:"Warm Paper",ocean:"Ocean",forest:"Forest",sunset:"Sunset",royal:"Royal",contrast:"High Contrast",dark:"Dark",compact:"Compact",relaxed:"Relaxed",noResults:"No matches. Try fewer words.",update:"Update available",refresh:"Refresh"},
+ ko:{tag:"성경으로, 분명한 마음과 온유한 마음으로 대답하십시오.",swipe:"질문",dialogue:"대화",search:"목차",all:"전체",bookmark:"★",hide:"숨기기",previous:"‹ 이전",next:"다음 ›",say:"이렇게 말하십시오",context:"왜 이 답이 맞습니까",follow:"후속 질문에 답하기",scripture:"성경",done:"모든 질문 완료",doneText:"이 주제의 모든 카드를 마쳤습니다.",goDialogue:"대화로 가기",startOver:"처음부터",empty:"여기에 질문이 없습니다.",emptyBookmark:"북마크가 아직 없습니다. 질문에서 ☆를 누르십시오.",unhideHint:"설정에서 질문을 다시 보이십시오.",searchPh:"목차 검색: 질문, 논증, 성경 구절…",opponent:"상대방",apologist:"변증자",replay:"다시 보기",nextDialogue:"다음 대화",settings:"설정",language:"언어",text:"글자 크기",theme:"색상",spacing:"줄 간격",animation:"대화 애니메이션",on:"켜기",off:"끄기",hidden:"숨긴 질문",noHidden:"숨긴 질문이 없습니다.",unhide:"다시 보이기",resetHidden:"숨긴 질문 초기화",resetBookmarks:"북마크 초기화",confirm:"확인하려면 다시 누르십시오",normal:"보통",large:"크게",extra:"아주 크게",warm:"따뜻한 종이",ocean:"바다",forest:"숲",sunset:"노을",royal:"왕실",contrast:"고대비",dark:"어둡게",compact:"좁게",relaxed:"넓게",noResults:"결과가 없습니다. 단어를 줄여 보십시오.",update:"업데이트가 있습니다",refresh:"새로고침"}
 };
 let state; try{state=sanitizeState(JSON.parse(localStorage.getItem("polished-kestrel-v1")||"{}"));}catch{state=sanitizeState({});}
 let tab="swipe", finished=false, dialogueStep=0, dialogueTimer=null, searchTerm="", confirmReset="", dialogueStarted=false, lastFocus=null;
@@ -109,5 +109,25 @@ document.addEventListener("keydown",e=>{
  if(tab==="swipe"&&e.key==="ArrowLeft")moveCard(-1);
  if(tab==="swipe"&&e.key==="ArrowRight")moveCard(1);
 });
-if("serviceWorker" in navigator)navigator.serviceWorker.register("service-worker.js").catch(()=>{});
+if("serviceWorker" in navigator){
+ let refreshing=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(refreshing)return;refreshing=true;location.reload();});
+ navigator.serviceWorker.register("service-worker.js",{updateViaCache:"none"}).then(reg=>{
+  const check=()=>reg.update().catch(()=>{});
+  check();
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")check();});
+  const showUpdate=worker=>{
+   if(!worker||!navigator.serviceWorker.controller)return;
+   const bar=document.createElement("div");bar.className="updateBar";
+   bar.innerHTML=`<span>${t().update}</span><button id="refreshUpdate">${t().refresh}</button>`;
+   document.body.appendChild(bar);
+   bar.querySelector("button").onclick=()=>worker.postMessage({type:"SKIP_WAITING"});
+  };
+  if(reg.waiting)showUpdate(reg.waiting);
+  reg.addEventListener("updatefound",()=>{
+   const worker=reg.installing;
+   worker?.addEventListener("statechange",()=>{if(worker.state==="installed")showUpdate(worker);});
+  });
+ }).catch(()=>{});
+}
 render();

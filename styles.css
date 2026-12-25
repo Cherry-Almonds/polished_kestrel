@@ -129,3 +129,7 @@ html[data-read-theme="royal"] .scriptureCenter .bubble{background:#4c1d95;color:
 html[data-read-theme="royal"] .scriptureCenter .bubble small{color:#ddd6fe}
 html[data-read-theme="dark"] .scriptureCenter .bubble{background:#713f12;color:#fffbeb;border-color:#fbbf24}
 html[data-read-theme="contrast"] .scriptureCenter .bubble,html[data-read-theme="high-contrast"] .scriptureCenter .bubble{background:#000;color:#fff;border-color:#000}
+
+
+.updateBar{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#1c1917;color:#fff;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.updateBar button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#f59e0b;color:#1c1917;font-weight:700}
