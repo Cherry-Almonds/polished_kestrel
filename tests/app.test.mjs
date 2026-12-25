@@ -22,7 +22,7 @@ test("pool bookmark hidden search state",()=>{
 });
 test("ui swipe dialogue search settings no guideline popup",()=>{
  const html=read("index.html"),main=read("js/main.js"),css=read("styles.css"),manifest=read("manifest.webmanifest");
- assert.match(html,/v0\.1\.6/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
+ assert.match(html,/v0\.1\.7/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
  assert.match(main,/data-filter/); assert.match(main,/renderSearch/); assert.match(main,/renderSettings/);
  assert.doesNotMatch(main,/purpose|Guideline popup|daily/i);
  assert.match(css,/safe-area-inset-bottom/); assert.match(css,/orientation:landscape/);
@@ -78,6 +78,12 @@ test("v0.1.6 dialogue why distinct simple",async()=>{
  const {QUESTIONS}=await import("../js/engine.js");
  assert.equal(Object.keys(DIALOGUE_WHY).length,36);
  assert.equal(Object.keys(DIALOGUE_WHY_KO).length,36);
- for(const q of QUESTIONS){assert.ok(DIALOGUE_WHY[q.id]);assert.notEqual(DIALOGUE_WHY[q.id],q.context.join(" "));assert.ok(DIALOGUE_WHY[q.id].split(" ").length<=18);}
+ for(const q of QUESTIONS){assert.ok(DIALOGUE_WHY[q.id]);assert.notEqual(DIALOGUE_WHY[q.id],q.context.join(" "));assert.ok(DIALOGUE_WHY[q.id].split(" ").length<=34);}
  const main=read("js/main.js"); assert.match(main,/text:d\.why/); assert.doesNotMatch(main,/l\.context\.join/);
+});
+
+test("v0.1.7 dialogue why wrap context",async()=>{
+ const {DIALOGUE_WHY,DIALOGUE_WHY_KO}=await import("../js/dialogue-why.js");
+ for(const v of Object.values(DIALOGUE_WHY)) assert.ok((v.match(/\./g)||[]).length>=2);
+ for(const v of Object.values(DIALOGUE_WHY_KO)) assert.ok(v.length>35);
 });
