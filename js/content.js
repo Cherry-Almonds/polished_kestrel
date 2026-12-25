@@ -114,8 +114,8 @@ export const CONTENT = {
   questions: [
     { id:"evil", keywords:["borrowed capital","evil","suffering","pain","theodicy","holy","cross","standard","judge"], topic:"Evil and suffering", theme:"Knowing God", opponent:"Atheist", tone:"hostile",
       question:"If God is good and powerful, why is there so much evil and suffering?",
-      sayIt:"Evil is real because God is holy, and Christ is God's answer to evil, not proof that God is absent. That standard is God's holy character, and the cross shows God judging and defeating evil in Christ. The cross is God entering suffering, not ignoring it.",
-      context:["Without God, evil is only what we dislike. But some things are truly evil.","Scripture does not deny evil. God made the world good.","God is not weak or cruel. At the cross, God did not stay far away."],
+      sayIt:"Suffering is real, and it does not mean God is absent or uncaring. God made the world good, but sin has broken it. At the cross, Jesus entered our suffering, bore judgment for sin, and began God's defeat of evil.",
+      context:["We call some things truly evil, not just unpleasant. That points to a real standard of good.","God made the world good. Evil and suffering came through sin and the fall.","God is not distant. Jesus suffered, died, and rose, and God will end evil and wipe away tears."],
       verses:[{"ref":"Genesis 50:20","phrase":"God meant it for good"},{"ref":"Revelation 21:4","phrase":"He will wipe away every tear"}],
       followupCritique:"Then why does God not stop it now?",
       followupAnswer:"God has purposes we do not fully see, but He is not unjust. He already judged sin at the cross for His people. He will judge all evil in the end. The question is whether we will trust the Judge who suffered for sinners." },

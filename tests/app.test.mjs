@@ -22,7 +22,7 @@ test("pool bookmark hidden search state",()=>{
 });
 test("ui swipe dialogue search settings no guideline popup",()=>{
  const html=read("index.html"),main=read("js/main.js"),css=read("styles.css"),manifest=read("manifest.webmanifest");
- assert.match(html,/v0\.1\.3/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
+ assert.match(html,/v0\.1\.4/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
  assert.match(main,/data-filter/); assert.match(main,/renderSearch/); assert.match(main,/renderSettings/);
  assert.doesNotMatch(main,/purpose|Guideline popup|daily/i);
  assert.match(css,/safe-area-inset-bottom/); assert.match(css,/orientation:landscape/);
@@ -55,4 +55,11 @@ test("v0.1.3 Questions Index fuzzy synonyms Korean limited",()=>{
  assert.ok(searchQuestions("증명").some(q=>q.id==="evidence"));
  assert.ok(searchQuestions("하나님").length<=12);
  assert.equal(searchQuestions("zzzzqqqq").length,0);
+});
+
+test("v0.1.4 copy text, evil clarity",()=>{
+ const main=read("js/main.js"),css=read("styles.css"),content=read("js/content.js");
+ assert.match(css,/user-select:text/); assert.match(main,/getSelection/);
+ assert.doesNotMatch(content,/Evil is real because God is holy/);
+ assert.match(content,/Suffering is real, and it does not mean God is absent/);
 });

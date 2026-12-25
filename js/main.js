@@ -78,7 +78,7 @@ function bind(){
   area.addEventListener("pointerdown",e=>{startX=e.clientX;startY=e.clientY;dragged=false;});
   area.addEventListener("pointermove",e=>{if(startX!==null&&(Math.abs(e.clientX-startX)>12||Math.abs(e.clientY-startY)>12))dragged=true;});
   area.addEventListener("pointerup",e=>{if(startX===null)return;const dx=e.clientX-startX,dy=e.clientY-startY;startX=null;startY=null;
-    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))moveCard(dx<0?1:-1);else if(!dragged)moveCard(1);});
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))moveCard(dx<0?1:-1);else if(!dragged&&!String(getSelection()).trim())moveCard(1);});
   area.addEventListener("pointercancel",()=>startX=null);}
 }
 function optionGroup(label,key,options){return `<div class="setting"><span>${label}</span><div>${options.map(([v,l])=>`<button data-setting="${key}" data-value="${v}" class="${(key==="lang"?state.lang:key==="animation"?String(state.dialogueAnimation):state.read[key])===v?"active":""}">${l}</button>`).join("")}</div></div>`;}
