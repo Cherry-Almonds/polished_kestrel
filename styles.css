@@ -100,3 +100,8 @@ html[data-read-theme=high-contrast] .scriptureCenter .bubble{background:#000;col
 html[data-read-theme=high-contrast] .scriptureCenter .bubble small{color:#fff}
 html[data-read-theme=dark] .filters button.active{background:#065f46;color:#ecfdf5;border-color:#34d399}
 html[data-read-theme=ocean] .filters button.active,html[data-read-theme=forest] .filters button.active,html[data-read-theme=sunset] .filters button.active,html[data-read-theme=royal] .filters button.active{background:#fff;color:#1c1917}
+
+
+/* v0.1.3 answer card auto-fits content, no inner scroll */
+.card{min-height:0;max-height:none;overflow:visible}
+@media(orientation:landscape) and (max-height:560px){.card{min-height:0;max-height:none}}

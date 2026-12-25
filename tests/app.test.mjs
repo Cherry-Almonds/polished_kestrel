@@ -22,7 +22,7 @@ test("pool bookmark hidden search state",()=>{
 });
 test("ui swipe dialogue search settings no guideline popup",()=>{
  const html=read("index.html"),main=read("js/main.js"),css=read("styles.css"),manifest=read("manifest.webmanifest");
- assert.match(html,/v0\.1\.2/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
+ assert.match(html,/v0\.1\.3/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
  assert.match(main,/data-filter/); assert.match(main,/renderSearch/); assert.match(main,/renderSettings/);
  assert.doesNotMatch(main,/purpose|Guideline popup|daily/i);
  assert.match(css,/safe-area-inset-bottom/); assert.match(css,/orientation:landscape/);
@@ -44,4 +44,15 @@ test("v0.1.2 scripture centered, dialogue wraps, filters visible",()=>{
  assert.match(main,/\(idx\+1\)%p\.length/);
  assert.match(css,/\.filters\{flex-wrap:wrap;overflow:visible\}/);
  assert.match(css,/\.chatRow\.scriptureCenter\{justify-content:center/);
+});
+
+test("v0.1.3 Questions Index fuzzy synonyms Korean limited",()=>{
+ const main=read("js/main.js"),css=read("styles.css");
+ assert.match(main,/swipe:"Questions"/); assert.match(main,/search:"Index"/);
+ assert.match(css,/\.card\{min-height:0;max-height:none;overflow:visible\}/);
+ assert.ok(searchQuestions("evidense").some(q=>q.id==="evidence"));
+ assert.ok(searchQuestions("proof of creator").length<=12);
+ assert.ok(searchQuestions("증명").some(q=>q.id==="evidence"));
+ assert.ok(searchQuestions("하나님").length<=12);
+ assert.equal(searchQuestions("zzzzqqqq").length,0);
 });
