@@ -1,6 +1,7 @@
 import { CONTENT } from "./content.js";
 import { KO } from "./content-ko.js";
 import { DIALOGUES, DIALOGUES_KO } from "./dialogues.js";
+import { DIALOGUE_WHY, DIALOGUE_WHY_KO } from "./dialogue-why.js";
 export { DIALOGUES };
 export const THEMES = CONTENT.themes;
 export const QUESTIONS = CONTENT.questions;
@@ -15,9 +16,9 @@ export function pool(filter,bookmarks={},hidden={}){
 }
 export function dialogueFor(questionId,lang="en"){
   const d=DIALOGUES.find(x=>x.questionId===questionId)||DIALOGUES[0];
-  if(lang!=="ko") return d;
+  if(lang!=="ko") return {...d,why:DIALOGUE_WHY[d.id]||""};
   const k=DIALOGUES_KO[d.id]||{};
-  return {...d,title:k.title||d.title,messages:k.messages||d.messages,scripture:{...d.scripture,phrase:k.phrase||d.scripture.phrase}};
+  return {...d,title:k.title||d.title,messages:k.messages||d.messages,why:DIALOGUE_WHY_KO[d.id]||"",scripture:{...d.scripture,phrase:k.phrase||d.scripture.phrase}};
 }
 const SYNONYMS={
  god:["creator","lord","하나님","창조주"],evidence:["proof","prove","증거","증명"],evil:["suffering","pain","악","고통"],

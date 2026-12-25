@@ -22,7 +22,7 @@ test("pool bookmark hidden search state",()=>{
 });
 test("ui swipe dialogue search settings no guideline popup",()=>{
  const html=read("index.html"),main=read("js/main.js"),css=read("styles.css"),manifest=read("manifest.webmanifest");
- assert.match(html,/v0\.1\.5/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
+ assert.match(html,/v0\.1\.6/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
  assert.match(main,/data-filter/); assert.match(main,/renderSearch/); assert.match(main,/renderSettings/);
  assert.doesNotMatch(main,/purpose|Guideline popup|daily/i);
  assert.match(css,/safe-area-inset-bottom/); assert.match(css,/orientation:landscape/);
@@ -71,4 +71,13 @@ test("v0.1.5 plain why sin",()=>{
  assert.match(content,/not doing what God requires/);
  assert.match(ko,/완전한 동기, 의도, 말, 행동, 결과/);
  assert.doesNotMatch(content,/Evil is real because God is holy|cannot ground true|flattening either/);
+});
+
+test("v0.1.6 dialogue why distinct simple",async()=>{
+ const {DIALOGUE_WHY,DIALOGUE_WHY_KO}=await import("../js/dialogue-why.js");
+ const {QUESTIONS}=await import("../js/engine.js");
+ assert.equal(Object.keys(DIALOGUE_WHY).length,36);
+ assert.equal(Object.keys(DIALOGUE_WHY_KO).length,36);
+ for(const q of QUESTIONS){assert.ok(DIALOGUE_WHY[q.id]);assert.notEqual(DIALOGUE_WHY[q.id],q.context.join(" "));assert.ok(DIALOGUE_WHY[q.id].split(" ").length<=18);}
+ const main=read("js/main.js"); assert.match(main,/text:d\.why/); assert.doesNotMatch(main,/l\.context\.join/);
 });

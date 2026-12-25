@@ -34,7 +34,7 @@ function startDialogue(){stopDialogue();dialogueStep=state.dialogueAnimation&&!m
 function renderDialogue(){
  const q=currentQuestion(); if(!q)return `${filtersHtml()}<div class="done"><h2>${t().empty}</h2></div>`;
  const d=dialogueFor(q.id,state.lang);const bubbles=d.messages.map((m,i)=>({who:i%2?t().apologist:t().opponent,text:m,cls:i%2?"right":"left"}));
- const l=localize(q,state.lang);bubbles.push({who:t().context,text:l.context.join(" "),cls:"whyCenter"});bubbles.push({who:t().scripture,text:`${d.scripture.ref} — ${d.scripture.phrase}`,cls:"scriptureCenter"});
+ const l=localize(q,state.lang);bubbles.push({who:t().context,text:d.why,cls:"whyCenter"});bubbles.push({who:t().scripture,text:`${d.scripture.ref} — ${d.scripture.phrase}`,cls:"scriptureCenter"});
  const shown=bubbles.slice(0,dialogueStep);const typing=dialogueStep<8?`<div class="chatRow ${bubbles[dialogueStep].cls}"><div class="typing"><span></span><span></span><span></span></div></div>`:"";
  return `${filtersHtml()}<section class="chat"><h2>${esc(d.title)}</h2>${shown.map((b,i)=>`<div class="chatRow ${b.cls} ${i===shown.length-1?"new":""}"><div class="bubble"><small>${esc(b.who)}</small><p>${esc(b.text)}</p></div></div>`).join("")}${typing}</section>
  <div class="actions"><button id="replay">${t().replay}</button><button class="primary" id="nextDialogue">${t().nextDialogue}</button></div>`;
