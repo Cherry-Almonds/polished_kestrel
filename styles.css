@@ -88,3 +88,15 @@ html[data-read-theme=dark] .bubble small{color:#e7e5e4}
 html[data-read-theme=dark] .typing{background:#44403c;border-color:#a8a29e}
 html[data-read-theme=dark] header p,html[data-read-theme=dark] .result span{color:#d6d3d1}
 html[data-read-theme=dark] #settingsBtn,html[data-read-theme=dark] .done button,html[data-read-theme=dark] .hiddenRow button{background:#292524;color:#f5f0e8}
+
+
+/* v0.1.2 audit fixes */
+.filters{flex-wrap:wrap;overflow:visible}
+.chatRow.scriptureCenter{justify-content:center;text-align:center}
+.scriptureCenter .bubble{max-width:92%;background:#581c87;color:#faf5ff;border:2px solid #f59e0b;border-radius:22px;padding:16px 20px}
+.scriptureCenter .bubble small{color:#fde68a}
+html[data-read-theme=dark] .scriptureCenter .bubble{background:#713f12;color:#fffbeb;border-color:#fbbf24}
+html[data-read-theme=high-contrast] .scriptureCenter .bubble{background:#000;color:#fff;border-color:#000}
+html[data-read-theme=high-contrast] .scriptureCenter .bubble small{color:#fff}
+html[data-read-theme=dark] .filters button.active{background:#065f46;color:#ecfdf5;border-color:#34d399}
+html[data-read-theme=ocean] .filters button.active,html[data-read-theme=forest] .filters button.active,html[data-read-theme=sunset] .filters button.active,html[data-read-theme=royal] .filters button.active{background:#fff;color:#1c1917}

@@ -22,7 +22,7 @@ test("pool bookmark hidden search state",()=>{
 });
 test("ui swipe dialogue search settings no guideline popup",()=>{
  const html=read("index.html"),main=read("js/main.js"),css=read("styles.css"),manifest=read("manifest.webmanifest");
- assert.match(html,/v0\.1\.1/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
+ assert.match(html,/v0\.1\.2/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
  assert.match(main,/data-filter/); assert.match(main,/renderSearch/); assert.match(main,/renderSettings/);
  assert.doesNotMatch(main,/purpose|Guideline popup|daily/i);
  assert.match(css,/safe-area-inset-bottom/); assert.match(css,/orientation:landscape/);
@@ -36,4 +36,12 @@ test("v0.1.1 desktop click drag, color themes, dark dialogue contrast",()=>{
  assert.match(css,/data-read-theme=dark\] \.bubble\{background:#44403c;color:#fff7ed/);
  assert.match(css,/data-read-theme=dark\] \.right \.bubble\{background:#065f46;color:#ecfdf5/);
  assert.match(css,/data-read-theme=high-contrast\] \.bubble/);
+});
+
+test("v0.1.2 scripture centered, dialogue wraps, filters visible",()=>{
+ const main=read("js/main.js"),css=read("styles.css");
+ assert.match(main,/scriptureCenter/); assert.doesNotMatch(main,/scriptureBubble/);
+ assert.match(main,/\(idx\+1\)%p\.length/);
+ assert.match(css,/\.filters\{flex-wrap:wrap;overflow:visible\}/);
+ assert.match(css,/\.chatRow\.scriptureCenter\{justify-content:center/);
 });

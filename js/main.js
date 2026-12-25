@@ -34,15 +34,15 @@ function startDialogue(){stopDialogue();dialogueStep=state.dialogueAnimation&&!m
 function renderDialogue(){
  const q=currentQuestion(); if(!q)return `${filtersHtml()}<div class="done"><h2>${t().empty}</h2></div>`;
  const d=dialogueFor(q.id,state.lang);const bubbles=d.messages.map((m,i)=>({who:i%2?t().apologist:t().opponent,text:m,cls:i%2?"right":"left"}));
- bubbles.push({who:t().scripture,text:`${d.scripture.ref} — ${d.scripture.phrase}`,cls:"scriptureBubble"});
+ bubbles.push({who:t().scripture,text:`${d.scripture.ref} — ${d.scripture.phrase}`,cls:"scriptureCenter"});
  const shown=bubbles.slice(0,dialogueStep);const typing=dialogueStep<7?`<div class="chatRow ${bubbles[dialogueStep].cls}"><div class="typing"><span></span><span></span><span></span></div></div>`:"";
  return `${filtersHtml()}<section class="chat"><h2>${esc(d.title)}</h2>${shown.map((b,i)=>`<div class="chatRow ${b.cls} ${i===shown.length-1?"new":""}"><div class="bubble"><small>${esc(b.who)}</small><p>${esc(b.text)}</p></div></div>`).join("")}${typing}</section>
  <div class="actions"><button id="replay">${t().replay}</button><button class="primary" id="nextDialogue">${t().nextDialogue}</button></div>`;
 }
 function renderSearch(){
- const results=searchQuestions(searchTerm,state.lang).filter(q=>!state.hidden[q.id]);
+ const results=searchQuestions(searchTerm,state.lang);
  return `<input id="searchInput" type="search" placeholder="${t().searchPh}" value="${esc(searchTerm)}" autocomplete="off">
- <div class="results">${results.length?results.map(q=>{const l=localize(q,state.lang);return `<button class="result" data-open="${q.id}"><small>${esc(themeLabel(q.theme,state.lang))} ${state.bookmarks[q.id]?"★":""}</small><strong>${esc(l.question)}</strong><span>${esc(l.sayIt)}</span></button>`;}).join(""):`<p class="empty">${t().noResults}</p>`}</div>`;
+ <div class="results">${results.length?results.map(q=>{const l=localize(q,state.lang);return `<button class="result" data-open="${q.id}"><small>${esc(themeLabel(q.theme,state.lang))} ${state.bookmarks[q.id]?"★":""} ${state.hidden[q.id]?"· "+t().hide:""}</small><strong>${esc(l.question)}</strong><span>${esc(l.sayIt)}</span></button>`;}).join(""):`<p class="empty">${t().noResults}</p>`}</div>`;
 }
 function render(){
  applyRead();$("#tagline").textContent=t().tag;
@@ -70,15 +70,15 @@ function bind(){
  if($("#goDialogue"))$("#goDialogue").onclick=()=>{tab="dialogue";finished=false;const p=currentPool();if(p[0])state.questionId=p[0].id;startDialogue();};
  if($("#startOver"))$("#startOver").onclick=()=>{finished=false;const p=currentPool();if(p[0])state.questionId=p[0].id;state.card=0;save();render();};
  if($("#replay"))$("#replay").onclick=startDialogue;
- if($("#nextDialogue"))$("#nextDialogue").onclick=()=>{moveQuestion(1);if(!finished)startDialogue();else{tab="swipe";render();}};
+ if($("#nextDialogue"))$("#nextDialogue").onclick=()=>{const p=currentPool(),q=currentQuestion();if(!p.length)return;const idx=p.indexOf(q);state.questionId=p[(idx+1)%p.length].id;state.card=0;finished=false;save();startDialogue();};
  const input=$("#searchInput");if(input){input.oninput=()=>{searchTerm=input.value;const pos=input.selectionStart;render();const n=$("#searchInput");n.focus();n.setSelectionRange(pos,pos);};}
- document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{state.questionId=b.dataset.open;state.filter="All";state.card=0;finished=false;tab="swipe";save();render();});
- const area=$("#swipeArea");let startX=null,dragged=false;
+ document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{state.questionId=b.dataset.open;delete state.hidden[b.dataset.open];state.filter="All";state.card=0;finished=false;tab="swipe";save();render();});
+ const area=$("#swipeArea");let startX=null,startY=null,dragged=false;
  if(area){area.title="Click to continue";
-  area.addEventListener("pointerdown",e=>{startX=e.clientX;dragged=false;});
-  area.addEventListener("pointermove",e=>{if(startX!==null&&Math.abs(e.clientX-startX)>12)dragged=true;});
-  area.addEventListener("pointerup",e=>{if(startX===null)return;const dx=e.clientX-startX;startX=null;
-    if(Math.abs(dx)>45)moveCard(dx<0?1:-1);else if(!dragged)moveCard(1);});
+  area.addEventListener("pointerdown",e=>{startX=e.clientX;startY=e.clientY;dragged=false;});
+  area.addEventListener("pointermove",e=>{if(startX!==null&&(Math.abs(e.clientX-startX)>12||Math.abs(e.clientY-startY)>12))dragged=true;});
+  area.addEventListener("pointerup",e=>{if(startX===null)return;const dx=e.clientX-startX,dy=e.clientY-startY;startX=null;startY=null;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))moveCard(dx<0?1:-1);else if(!dragged)moveCard(1);});
   area.addEventListener("pointercancel",()=>startX=null);}
 }
 function optionGroup(label,key,options){return `<div class="setting"><span>${label}</span><div>${options.map(([v,l])=>`<button data-setting="${key}" data-value="${v}" class="${(key==="lang"?state.lang:key==="animation"?String(state.dialogueAnimation):state.read[key])===v?"active":""}">${l}</button>`).join("")}</div></div>`;}
