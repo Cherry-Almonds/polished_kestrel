@@ -116,3 +116,16 @@ html[data-read-theme=ocean] .filters button.active,html[data-read-theme=forest] 
 .chatRow.whyCenter{justify-content:center}.chatRow.whyCenter .bubble{background:#fef3c7;color:#451a03;border:2px solid #f59e0b;text-align:left;max-width:92%}
 html[data-read-theme="dark"] .chatRow.whyCenter .bubble{background:#451a03;color:#fef3c7}
 html[data-read-theme="contrast"] .chatRow.whyCenter .bubble{background:#fff;color:#000;border-color:#000}
+
+/* v0.1.8 scripture theme colors */
+html[data-read-theme="warm"] .scriptureCenter .bubble{background:#581c87;color:#faf5ff;border-color:#f59e0b}
+html[data-read-theme="ocean"] .scriptureCenter .bubble{background:#075985;color:#f0f9ff;border-color:#38bdf8}
+html[data-read-theme="ocean"] .scriptureCenter .bubble small{color:#bae6fd}
+html[data-read-theme="forest"] .scriptureCenter .bubble{background:#14532d;color:#f0fdf4;border-color:#86efac}
+html[data-read-theme="forest"] .scriptureCenter .bubble small{color:#bbf7d0}
+html[data-read-theme="sunset"] .scriptureCenter .bubble{background:#7c2d12;color:#fff7ed;border-color:#fb923c}
+html[data-read-theme="sunset"] .scriptureCenter .bubble small{color:#fed7aa}
+html[data-read-theme="royal"] .scriptureCenter .bubble{background:#4c1d95;color:#f5f3ff;border-color:#c4b5fd}
+html[data-read-theme="royal"] .scriptureCenter .bubble small{color:#ddd6fe}
+html[data-read-theme="dark"] .scriptureCenter .bubble{background:#713f12;color:#fffbeb;border-color:#fbbf24}
+html[data-read-theme="contrast"] .scriptureCenter .bubble,html[data-read-theme="high-contrast"] .scriptureCenter .bubble{background:#000;color:#fff;border-color:#000}

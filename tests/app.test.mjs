@@ -22,7 +22,7 @@ test("pool bookmark hidden search state",()=>{
 });
 test("ui swipe dialogue search settings no guideline popup",()=>{
  const html=read("index.html"),main=read("js/main.js"),css=read("styles.css"),manifest=read("manifest.webmanifest");
- assert.match(html,/v0\.1\.7/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
+ assert.match(html,/v0\.1\.8/); assert.match(main,/pointerup/); assert.match(main,/Go to Dialogue|goDialogue/);
  assert.match(main,/data-filter/); assert.match(main,/renderSearch/); assert.match(main,/renderSettings/);
  assert.doesNotMatch(main,/purpose|Guideline popup|daily/i);
  assert.match(css,/safe-area-inset-bottom/); assert.match(css,/orientation:landscape/);
@@ -86,4 +86,12 @@ test("v0.1.7 dialogue why wrap context",async()=>{
  const {DIALOGUE_WHY,DIALOGUE_WHY_KO}=await import("../js/dialogue-why.js");
  for(const v of Object.values(DIALOGUE_WHY)) assert.ok((v.match(/\./g)||[]).length>=2);
  for(const v of Object.values(DIALOGUE_WHY_KO)) assert.ok(v.length>35);
+});
+
+test("v0.1.8 why synthesis scripture theme",async()=>{
+ const {DIALOGUE_WHY}=await import("../js/dialogue-why.js");
+ assert.match(DIALOGUE_WHY.evil,/Suffering is real.*Jesus entered suffering/);
+ for(const v of Object.values(DIALOGUE_WHY)) assert.doesNotMatch(v,/^This /);
+ const css=read("styles.css");
+ for(const theme of ["warm","ocean","forest","sunset","royal","dark","contrast"]) assert.match(css,new RegExp(`data-read-theme="${theme}"[^}]*scriptureCenter`));
 });
